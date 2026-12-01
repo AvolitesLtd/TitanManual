@@ -166,7 +166,7 @@ jobs:
         options: ''
         ssh_options: ''
         src: 'website/build/'
-        dest: 'web@51.104.240.248:/var/www/html/manuals/titan/'
+        dest: 'web@wp1.avolites.com:/var/www/html/manuals/titan/'
 
   download:
     if: ${{ github.repository == 'AvolitesLtd/TitanManual' }}
