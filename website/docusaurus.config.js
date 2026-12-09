@@ -6,10 +6,7 @@ module.exports={
   "organizationName": "AvolitesLtd",
   "projectName": "TitanManual",
   "scripts": [
-    "https://buttons.github.io/buttons.js",
-    "https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js",
-    "/js/fuse.js",
-    "/js/search.js"
+    "https://buttons.github.io/buttons.js"
   ],
   "favicon": "img/favicon.ico",
   "customFields": {

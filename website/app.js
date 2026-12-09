@@ -107,12 +107,24 @@ async function clearCache() {
   } catch (error) {
     console.error('Error clearing cache:', error);
   }
- 
-  // Optionally, also clear other folders like:
+
+  // Chromium keeps this folder open for the life of the process, so removing
+  // it often fails with EPERM/EBUSY on Windows. The session clear above is
+  // what actually drops the HTTP cache; a locked directory is not a failure.
   const cacheDir = path.join(app.getPath('userData'), 'Cache');
-  if (fs.existsSync(cacheDir)) {
+  if (!fs.existsSync(cacheDir)) {
+    return;
+  }
+
+  try {
     fs.rmSync(cacheDir, { recursive: true, force: true });
     console.log('Cache directory removed');
+  } catch (error) {
+    if (error && (error.code === 'EPERM' || error.code === 'EBUSY' || error.code === 'ENOTEMPTY')) {
+      console.warn('Cache directory is in use; session cache was cleared instead');
+      return;
+    }
+    console.error('Error removing cache directory:', error);
   }
 }
 
